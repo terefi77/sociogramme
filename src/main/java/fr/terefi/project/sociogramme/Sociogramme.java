@@ -1,6 +1,17 @@
 package fr.terefi.project.sociogramme;
 
-import java.util.*;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 
 public class Sociogramme {
     private Map<String, List<String>> relations;
@@ -114,6 +125,18 @@ public class Sociogramme {
             groupe.clear();
         }
         return groupe;
+    }
+
+    
+    public void sauvegarderJson(String cheminFichier) throws Exception {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        String json = gson.toJson(this.relations);
+
+        try (FileWriter writer = new FileWriter(cheminFichier)) {
+            writer.write(json);
+        } catch (IOException e) {
+            throw new Exception("Erreur lors de la sauvegarde du fichier JSON : " + e.getMessage());
+        }
     }
 }
 
