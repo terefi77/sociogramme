@@ -17,6 +17,15 @@ public class Main {
             case "DEL" -> g.supprimerPersonne(m[1]);
             case "FRIEND"-> g.creerAmitie(m[1], m[2]);
             case "UNFRIEND"-> g.deleRelation(m[1], m[2]);
+            case "SAVE" -> {
+                String fichier = m.length > 1 ? m[1] : "sociogramme.json";
+                try {
+                    g.sauvegarderJson(fichier);
+                    System.out.println("sauvegardé dans " + fichier);
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
             case "GET"-> {
                 switch (m[1].toUpperCase()) {
                     case "LONELY" -> System.out.println(g.only());
