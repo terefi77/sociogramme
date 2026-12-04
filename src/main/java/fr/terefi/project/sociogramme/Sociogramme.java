@@ -1,5 +1,6 @@
 package fr.terefi.project.sociogramme;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,6 +12,13 @@ import java.util.Set;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import guru.nidi.graphviz.engine.Format;
+import guru.nidi.graphviz.engine.Graphviz;
+import guru.nidi.graphviz.model.MutableGraph;
+import guru.nidi.graphviz.model.MutableNode;
+
+import static guru.nidi.graphviz.model.Factory.mutGraph;
+import static guru.nidi.graphviz.model.Factory.mutNode;
 
 
 public class Sociogramme {
@@ -137,6 +145,17 @@ public class Sociogramme {
         } catch (IOException e) {
             throw new Exception("Erreur lors de la sauvegarde du fichier JSON : " + e.getMessage());
         }
+    }
+    public void sauvegarderGraphe(String cheminFichier) throws IOException {
+        MutableGraph graphe = mutGraph("sociogramme").setDirected(true);
+        for (Map.Entry<String, List<String>> e : relations.entrySet()) {
+            MutableNode personne = mutNode(e.getKey());
+            for (String ami : e.getValue()) {
+                personne.addLink(mutNode(ami));
+            }
+            graphe.add(personne);
+        }
+        Graphviz.fromGraph(graphe).width(800).render(Format.PNG).toFile(new File(cheminFichier));
     }
 }
 

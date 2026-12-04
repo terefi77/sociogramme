@@ -26,6 +26,15 @@ public class Main {
                     System.out.println(e.getMessage());
                 }
             }
+            case "GRAPH" -> {
+                String fichier = m.length > 1 ? m[1] : "sociogramme.png";
+                try {
+                    g.sauvegarderGraphe(fichier);
+                    System.out.println("graphe sauvegardé dans " + fichier);
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
             case "GET"-> {
                 switch (m[1].toUpperCase()) {
                     case "LONELY" -> System.out.println(g.only());
