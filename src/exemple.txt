@@ -1,0 +1,25 @@
+NODE Sam
+NODE Jordan
+NODE Marie
+NODE Cate
+NODE Emma
+NODE Cipher
+FRIEND Jordan Marie
+FRIEND Emma Marie
+FRIEND Sam Marie
+FRIEND Marie Jordan
+FRIEND Marie Emma
+FRIEND Marie Cipher
+GET LONELY
+GET LEADERS
+GET ADVISERS
+GET GROUPS Marie
+FRIEND Cipher Marie
+GET GROUPS Marie
+UNFRIEND Marie Jordan
+GET GROUPS Marie
+DEL Emma
+GET GROUPS Marie
+GET GROUPS Cate
+FRIEND Sam
+BONJOUR
